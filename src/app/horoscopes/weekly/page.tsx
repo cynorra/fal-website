@@ -5,15 +5,16 @@ import { ZODIAC_SIGNS } from "@/lib/horoscopes-data";
 import { HOUSE_THEMES, houseFor, SIGN_NAMES } from "@/lib/astro";
 import { weekDays, fmtDay } from "@/lib/forecast";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { OG_IMAGES , withSite } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
   const days = weekDays(new Date());
   const range = `${fmtDay(days[0].date, false)} - ${fmtDay(days[6].date, false)}`;
-  const title = `Weekly Horoscope for All Signs (${range}) | Horoscopes and Charts`;
+  const title = withSite(`Weekly Horoscope for All Signs (${range})`);
   const description = `Weekly horoscope for ${range}: the Moon's sign and phase each day, and which area of life it lights up for every zodiac sign. Calculated from real planetary positions.`;
-  return { title, description, openGraph: { title, description, type: "article" } };
+  return { title, description, openGraph: { title, description, type: "article", images: OG_IMAGES }, twitter: { card: "summary_large_image", images: OG_IMAGES } };
 }
 
 const FAQ = [

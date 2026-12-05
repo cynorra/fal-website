@@ -5,11 +5,11 @@ import { ZODIAC_SIGNS } from "@/lib/horoscopes-data";
 import { ZODIAC_PROFILE_BY_ID } from "@/lib/zodiac-profiles";
 import { SignFinder } from "@/components/interactive/SignFinder";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
 import { MONTHS } from "@/lib/zodiac-calendar";
 
 export const metadata: Metadata = {
-  title: "Zodiac Signs & Dates: Complete Chart of All 12 Signs | Horoscopes and Charts",
+  title: withSite("Zodiac Signs & Dates: Complete Chart of All 12 Signs"),
   description:
     "Zodiac signs and dates for all 12 astrology signs: Aries to Pisces date ranges, symbols, elements, modalities and ruling planets, plus a free tool to find your star sign.",
 };

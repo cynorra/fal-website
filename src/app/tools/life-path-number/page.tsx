@@ -5,9 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { LifePathCalculator } from "@/components/interactive/LifePathCalculator";
 import { LIFE_PATH_ENTRIES, calculateLifePath } from "@/lib/life-path-data";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Life Path Number Calculator (Free) | Horoscopes and Charts",
+  title: withSite("Life Path Number Calculator (Free)"),
   description:
     "Calculate your Life Path Number from your birth date. See the step-by-step Pythagorean method, master numbers 11, 22 and 33, and read what each life path means.",
 };

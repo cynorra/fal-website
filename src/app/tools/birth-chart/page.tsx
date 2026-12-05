@@ -5,10 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { BirthChartCalculator } from "@/components/interactive/BirthChartCalculator";
 import { PLANET_THEMES, HOUSE_MEANING } from "@/lib/planet-text";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Free Birth Chart Calculator: Natal Chart with Rising Sign | Horoscopes and Charts",
+  title: withSite("Free Birth Chart Calculator: Natal Chart with Rising Sign"),
   description:
     "Free birth chart calculator (natal chart): enter your birth date, time and city to see your Sun, Moon, Rising sign, all planets, houses and a chart wheel. Private, runs in your browser.",
 };

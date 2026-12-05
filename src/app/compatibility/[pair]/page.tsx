@@ -21,6 +21,7 @@ import { AdBanner } from "@/components/ui/AdBanner";
 import { ZODIAC_PROFILE_BY_ID } from "@/lib/zodiac-profiles";
 import { aspectBetween, modalityText } from "@/lib/aspects";
 import { PAIR_TEXT } from "@/lib/compat-pair-text";
+import { withSite } from "@/lib/site";
 
 interface Props {
   params: { pair: string };
@@ -40,14 +41,14 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const parts = parsePair(params.pair);
-  if (!parts) return { title: "Compatibility Not Found | Horoscopes and Charts", robots: { index: false } };
+  if (!parts) return { title: withSite("Compatibility Not Found"), robots: { index: false } };
   const canonicalSlug = [...parts].sort((x, y) => SIGN_IDS.indexOf(x) - SIGN_IDS.indexOf(y)).join("-and-");
 
   const nameA = parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
   const nameB = parts[1].charAt(0).toUpperCase() + parts[1].slice(1);
 
   return {
-    title: `${nameA} and ${nameB} Compatibility: Love, Chemistry & Match | Horoscopes and Charts`,
+    title: withSite(`${nameA} and ${nameB} Compatibility: Love, Chemistry & Match`),
     description: `Complete relationship analysis for ${nameA} and ${nameB}. Explore elemental alchemy, bedroom chemistry, communication traps, and long-term marriage potential.`,
     alternates: { canonical: `/compatibility/${canonicalSlug}` },
     // Pair pages without a full hand-written report are kept for users but not indexed yet

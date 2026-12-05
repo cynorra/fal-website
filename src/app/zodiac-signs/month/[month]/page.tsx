@@ -6,7 +6,8 @@ import { ZODIAC_SIGNS } from "@/lib/horoscopes-data";
 import { ZODIAC_PROFILE_BY_ID } from "@/lib/zodiac-profiles";
 import { MONTHS, MONTH_BY_SLUG, signOnDay } from "@/lib/zodiac-calendar";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { month: string };
@@ -26,13 +27,13 @@ function ordinal(n: number) {
 
 export function generateMetadata({ params }: Props): Metadata {
   const m = MONTH_BY_SLUG[params.month];
-  if (!m) return { title: "Month Not Found | Horoscopes and Charts", robots: { index: false } };
+  if (!m) return { title: withSite("Month Not Found"), robots: { index: false } };
   const names = m.segments.map(([id]) => byId[id].name);
-  const title = `${m.name} Zodiac Signs: ${names.join(" & ")} Dates and Traits | Horoscopes and Charts`;
+  const title = withSite(`${m.name} Zodiac Signs: ${names.join(" & ")} Dates and Traits`);
   const description = `${m.name} zodiac sign dates: ${m.segments
     .map(([id, a, b]) => `${byId[id].name} (${m.name} ${a}-${b})`)
     .join(" and ")}. Day-by-day chart, personality traits and compatibility for ${m.name} birthdays.`;
-  return { title, description, openGraph: { title, description, type: "article" } };
+  return { title, description, openGraph: { title, description, type: "article", images: OG_IMAGES }, twitter: { card: "summary_large_image", images: OG_IMAGES } };
 }
 
 export default function MonthPage({ params }: Props) {

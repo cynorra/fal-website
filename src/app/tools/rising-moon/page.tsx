@@ -4,9 +4,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { BirthChartCalculator } from "@/components/interactive/BirthChartCalculator";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Rising Sign Calculator: Find Your Ascendant, Moon & Sun Sign | Horoscopes and Charts",
+  title: withSite("Rising Sign Calculator: Find Your Ascendant, Moon & Sun Sign"),
   description:
     "Free rising sign calculator. Enter your birth date, time and city to find your Rising sign (Ascendant), Moon sign and Sun sign, calculated from real planetary positions.",
 };

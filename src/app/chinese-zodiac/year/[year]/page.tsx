@@ -7,6 +7,7 @@ import { ANIMAL_BY_NAME, ELEMENT_NOTES, TRINES, CLASHES } from "@/lib/chinese-zo
 import { chineseNewYear, chineseZodiac } from "@/lib/chinese-calendar";
 import { AdBanner } from "@/components/ui/AdBanner";
 import { ANIMAL_CHARS, ELEMENT_CHARS, ANIMAL_OWN_ELEMENT, cycleInfo, pairedYear, relation, relationText, liChun, westernSignOn, lanternFestival } from "@/lib/chinese-year-facts";
+import { withSite } from "@/lib/site";
 
 interface Props {
   params: { year: string };
@@ -31,7 +32,7 @@ function info(y: number) {
 
 export function generateMetadata({ params }: Props): Metadata {
   const y = Number(params.year);
-  if (!(y >= FIRST && y <= LAST)) return { title: "Chinese Zodiac Not Found | Horoscopes and Charts", robots: { index: false } };
+  if (!(y >= FIRST && y <= LAST)) return { title: withSite("Chinese Zodiac Not Found"), robots: { index: false } };
   const { z } = info(y);
   return {
     title: { absolute: `${y} Chinese Zodiac: Year of the ${z.animal} (${z.element} ${z.animal})` },

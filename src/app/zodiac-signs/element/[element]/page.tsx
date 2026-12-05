@@ -6,7 +6,8 @@ import { ZODIAC_SIGNS } from "@/lib/horoscopes-data";
 import { ZODIAC_PROFILE_BY_ID } from "@/lib/zodiac-profiles";
 import { ELEMENTS, ELEMENT_BY_SLUG, SIGN_IDS_BY_ELEMENT, ELEMENT_SLUGS } from "@/lib/zodiac-calendar";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { element: string };
@@ -20,11 +21,11 @@ const byId = Object.fromEntries(ZODIAC_SIGNS.map((s) => [s.id, s]));
 
 export function generateMetadata({ params }: Props): Metadata {
   const e = ELEMENT_BY_SLUG[params.element];
-  if (!e) return { title: "Element Not Found | Horoscopes and Charts", robots: { index: false } };
+  if (!e) return { title: withSite("Element Not Found"), robots: { index: false } };
   const names = SIGN_IDS_BY_ELEMENT[e.slug].map((id) => byId[id].name);
-  const title = `${e.name} Signs in Astrology: ${names.join(", ")} | Horoscopes and Charts`;
+  const title = withSite(`${e.name} Signs in Astrology: ${names.join(", ")}`);
   const description = `${e.name} zodiac signs (${names.join(", ")}): personality traits, strengths, challenges, love, career and compatibility with the other elements.`;
-  return { title, description, openGraph: { title, description, type: "article" } };
+  return { title, description, openGraph: { title, description, type: "article", images: OG_IMAGES }, twitter: { card: "summary_large_image", images: OG_IMAGES } };
 }
 
 export default function ElementPage({ params }: Props) {

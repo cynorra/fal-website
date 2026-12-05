@@ -5,9 +5,10 @@ import { Moon, Sparkles, Flame, Droplets, Wind, Mountain, ArrowRight } from "luc
 import { ZODIAC_SIGNS } from "@/lib/horoscopes-data";
 import { AdBanner } from "@/components/ui/AdBanner";
 import { formatDate } from "@/lib/utils";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Horoscope Today: All 12 Zodiac Signs, Traits & Dates | Horoscopes and Charts",
+  title: withSite("Horoscope Today: All 12 Zodiac Signs, Traits & Dates"),
   description:
     "Horoscope today for every zodiac sign: Aries, Taurus, Gemini, Cancer, Leo, Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius and Pisces, with personality, dates, compatibility and today's Moon transit.",
 };

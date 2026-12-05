@@ -5,6 +5,7 @@ import { ZODIAC_SIGNS } from "@/lib/horoscopes-data";
 import { HOUSE_THEMES, houseFor, SIGN_NAMES } from "@/lib/astro";
 import { monthMoonEvents, monthSunIngresses, fmtDay } from "@/lib/forecast";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { OG_IMAGES , withSite } from "@/lib/site";
 
 export const revalidate = 3600;
 
@@ -12,9 +13,9 @@ const monthLabel = (d: Date) => new Intl.DateTimeFormat("en-US", { timeZone: "UT
 
 export function generateMetadata(): Metadata {
   const label = monthLabel(new Date());
-  const title = `Monthly Horoscope for ${label}: All 12 Signs | Horoscopes and Charts`;
+  const title = withSite(`Monthly Horoscope for ${label}: All 12 Signs`);
   const description = `Monthly horoscope for ${label}: new and full Moon dates, when the Sun changes sign, and what each zodiac sign should focus on. Calculated from real planetary positions.`;
-  return { title, description, openGraph: { title, description, type: "article" } };
+  return { title, description, openGraph: { title, description, type: "article", images: OG_IMAGES }, twitter: { card: "summary_large_image", images: OG_IMAGES } };
 }
 
 const FAQ = [

@@ -7,8 +7,9 @@ import { ZODIAC_PROFILE_BY_ID } from "@/lib/zodiac-profiles";
 import { dailyTransit, decans, houseFor, HOUSE_THEMES, PHASE_ADVICE } from "@/lib/astro";
 import { Heart, Briefcase, Activity, ArrowLeft, ArrowRight, Compass, Moon, Sparkles } from "lucide-react";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { sign: string };
@@ -22,12 +23,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const sign = ZODIAC_SIGNS.find((s) => s.id === params.sign);
-  if (!sign) return { title: "Zodiac Sign Not Found | Horoscopes and Charts", robots: { index: false } };
+  if (!sign) return { title: withSite("Zodiac Sign Not Found"), robots: { index: false } };
   const desc = `${sign.name} horoscope and zodiac sign guide (${sign.dates}): personality traits, strengths, love, career, compatibility, rising and moon sign meaning, plus today's Moon transit for ${sign.name}.`;
   return {
-    title: `${sign.name} Horoscope: Personality, Dates & Compatibility | Horoscopes and Charts`,
+    title: withSite(`${sign.name} Horoscope: Personality, Dates & Compatibility`),
     description: desc,
-    openGraph: { title: `${sign.name} Horoscope, Personality & Compatibility`, description: desc, type: "article" },
+    openGraph: { title: `${sign.name} Horoscope, Personality & Compatibility`, description: desc, type: "article", images: OG_IMAGES }, twitter: { card: "summary_large_image", images: OG_IMAGES },
   };
 }
 

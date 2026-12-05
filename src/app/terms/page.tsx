@@ -1,8 +1,9 @@
 import React from "react";
 import { Metadata } from "next";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Horoscopes and Charts",
+  title: withSite("Terms of Service"),
   description: "Terms and conditions of using Horoscopes and Charts esoteric calculators and content archives.",
 };
 

@@ -1,8 +1,9 @@
 import React from "react";
 import { Metadata } from "next";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Editorial Standards & Esoteric Research | Horoscopes and Charts",
+  title: withSite("Editorial Standards & Esoteric Research"),
   description: "Horoscopes and Charts editorial guidelines, fact-checking principles, and archetypal sourcing standards.",
 };
 

@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { ARTICLES, CLUSTER_LABELS } from "@/lib/articles";
 import { AdBanner } from "@/components/ui/AdBanner";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { slug: string };
@@ -26,7 +27,7 @@ export function generateMetadata({ params }: Props): Metadata {
     title: `${a.title} | ${SITE_NAME}`,
     description: a.description,
     alternates: { canonical: `/blog/${a.slug}` },
-    openGraph: { title: a.title, description: a.description, type: "article", publishedTime: a.published_at },
+    openGraph: { title: a.title, description: a.description, type: "article", images: OG_IMAGES, publishedTime: a.published_at }, twitter: { card: "summary_large_image", images: OG_IMAGES },
   };
 }
 

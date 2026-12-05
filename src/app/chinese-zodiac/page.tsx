@@ -5,9 +5,10 @@ import { ChineseZodiacCalculator } from "@/components/interactive/ChineseZodiacC
 import { ANIMAL_PROFILES } from "@/lib/chinese-zodiac-data";
 import { chineseZodiac } from "@/lib/chinese-calendar";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Chinese Zodiac Calculator: Find Your Animal & Element | Horoscopes and Charts",
+  title: withSite("Chinese Zodiac Calculator: Find Your Animal & Element"),
   description:
     "Free Chinese zodiac calculator. Enter your birth date to find your animal sign and element, with correct Chinese New Year dates, a year chart for 1948 to 2031 and all 12 animal guides.",
 };

@@ -1,9 +1,9 @@
 import React from "react";
 import { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL , withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Horoscopes and Charts",
+  title: withSite("Privacy Policy"),
   description:
     "Horoscopes and Charts Privacy Policy: cookies, Google AdSense advertising, local-only calculators, GDPR/CCPA rights and how to contact us.",
 };

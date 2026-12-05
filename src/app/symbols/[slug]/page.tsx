@@ -17,9 +17,10 @@ import {
   Scroll,
 } from "lucide-react";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
 import { SYMBOL_SEO_TITLES } from "@/lib/seo-titles";
 import { SYMBOL_DEEP } from "@/lib/symbol-deep";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { slug: string };
@@ -31,16 +32,16 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const entry = SYMBOL_ENTRIES.find((s) => s.slug === params.slug);
-  if (!entry) return { title: "Symbol Meaning Not Found | Horoscopes and Charts" };
+  if (!entry) return { title: withSite("Symbol Meaning Not Found") };
 
   return {
-    title: `${SYMBOL_SEO_TITLES[entry.slug] ?? entry.title} | Horoscopes and Charts`,
+    title: withSite(`${SYMBOL_SEO_TITLES[entry.slug] ?? entry.title}`),
     description: entry.tagline,
     openGraph: {
       title: entry.title,
       description: entry.tagline,
-      type: "article",
-    },
+      type: "article", images: OG_IMAGES,
+    }, twitter: { card: "summary_large_image", images: OG_IMAGES },
   };
 }
 

@@ -6,7 +6,8 @@ import { ArrowLeft } from "lucide-react";
 import { LIFE_PATH_ENTRIES, LIFE_PATH_BY_NUMBER, calculateLifePath } from "@/lib/life-path-data";
 import { LIFE_PATH_DEEP } from "@/lib/life-path-deep";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { slug: string };
@@ -18,11 +19,11 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const e = LIFE_PATH_ENTRIES.find((x) => x.slug === params.slug);
-  if (!e) return { title: "Life Path Not Found | Horoscopes and Charts", robots: { index: false } };
+  if (!e) return { title: withSite("Life Path Not Found"), robots: { index: false } };
   return {
-    title: `Life Path Number ${e.number} Meaning: ${e.archetype} | Horoscopes and Charts`,
+    title: withSite(`Life Path Number ${e.number} Meaning: ${e.archetype}`),
     description: `Life Path ${e.number} (${e.archetype}) meaning: strengths, challenges, love, career, money and compatibility. ${e.tagline}`,
-    openGraph: { title: `Life Path Number ${e.number} Meaning`, type: "article" },
+    openGraph: { title: `Life Path Number ${e.number} Meaning`, type: "article", images: OG_IMAGES }, twitter: { card: "summary_large_image", images: OG_IMAGES },
   };
 }
 

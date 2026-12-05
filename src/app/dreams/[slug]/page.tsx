@@ -18,9 +18,10 @@ import {
   Layers,
 } from "lucide-react";
 import { AdBanner } from "@/components/ui/AdBanner";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL , withSite } from "@/lib/site";
 import { DREAM_SEO_TITLES } from "@/lib/seo-titles";
 import { DREAM_DEEP_DIVES } from "@/lib/dreams-deep";
+import { OG_IMAGES } from "@/lib/site";
 
 interface Props {
   params: { slug: string };
@@ -32,16 +33,16 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: Props): Metadata {
   const entry = DREAM_ENTRIES.find((d) => d.slug === params.slug);
-  if (!entry) return { title: "Dream Meaning Not Found | Horoscopes and Charts" };
+  if (!entry) return { title: withSite("Dream Meaning Not Found") };
 
   return {
-    title: `${DREAM_SEO_TITLES[entry.slug] ?? entry.title} | Horoscopes and Charts`,
+    title: withSite(`${DREAM_SEO_TITLES[entry.slug] ?? entry.title}`),
     description: entry.quickAnswer,
     openGraph: {
       title: entry.title,
       description: entry.quickAnswer,
-      type: "article",
-    },
+      type: "article", images: OG_IMAGES,
+    }, twitter: { card: "summary_large_image", images: OG_IMAGES },
   };
 }
 

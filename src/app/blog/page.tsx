@@ -3,9 +3,10 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ARTICLES, CLUSTER_LABELS } from "@/lib/articles";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Astrology Guides and Explainers: Birth Charts, Zodiac, Numbers and Dreams | Horoscopes and Charts",
+  title: withSite("Astrology Guides and Explainers: Birth Charts, Zodiac, Numbers and Dreams"),
   description:
     "In-depth explainers on birth charts, zodiac signs, the Chinese zodiac, numerology and dream symbolism, each with worked examples and an honest look at what the tradition does and does not claim.",
   // An empty index is a thin page: keep it out of search results until there is something on it.

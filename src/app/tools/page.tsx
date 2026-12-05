@@ -3,9 +3,10 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { Moon, Sparkles, Compass, Heart, ArrowRight, ShieldCheck, Flame, Layers } from "lucide-react";
 import { AdBanner } from "@/components/ui/AdBanner";
+import { withSite } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Interactive Esoteric Tools & Quizzes | Horoscopes and Charts",
+  title: withSite("Interactive Esoteric Tools & Quizzes"),
   description:
     "Test your celestial resonance with our Moon Phase Soulmate Matcher, Daily Tarot Draw, 7-Step Aura Color Quiz, and Rising Sign Calculator.",
 };
